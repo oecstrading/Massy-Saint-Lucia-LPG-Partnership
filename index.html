@@ -18,7 +18,7 @@ section{padding:49px 0;border-bottom:1px solid var(--line)}.card{background:whit
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#top">OECS <span>Trading</span></a><nav aria-label="Proposal sections"><a href="#market">Market</a><a href="#partnership">Partnership</a><a href="#pilot">Pilot</a><a href="#business-case">Business case</a><a href="#decision">Decision</a><a href="#sources">Sources</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="#top">OECS <span>Trading</span></a><nav aria-label="Proposal sections"><a href="#market">Market</a><a href="#partnership">Partnership</a><a href="#technical">How it works</a><a href="#pilot">Implementation</a><a href="#business-case">Business case</a><a href="#decision">Decision</a><a href="#sources">Sources</a></nav></div></header>
 <main id="top">
 <div class="hero"><div class="wrap">
 <div class="hero-grid"><div>
@@ -57,6 +57,31 @@ section{padding:49px 0;border-bottom:1px solid var(--line)}.card{background:whit
 <article class="card"><h3>OECS Trading</h3><p>Supply and configure the existing prototype, connect approved telemetry and delivery records, train Massy users, resolve acceptance issues, and provide the hosted platform and support after go-live.</p></article>
 </div>
 <div class="callout"><strong>Indicative purchase offer.</strong> EC$45,000 for a 90-day implementation and acceptance trial covering up to 25 assets, invoiced against accepted milestones. Following acceptance, Massy purchases a hosted subscription at an indicative EC$9 per paying asset per month for platform access and standard support. Incremental equipment, installations and territory onboarding are priced separately. Massy sets customer pricing and retains customer service revenue. Confirm scope, taxes, support service levels and any minimum commitments in the order form.</div>
+</div></section>
+
+<section id="technical"><div class="wrap">
+<p class="eyebrow">Technical proposal and workflow demonstration</p>
+<h2>From a tank reading to a confirmed delivery</h2>
+<p class="sub">We have a Gas Intelligence prototype and a proposed integration design. The demonstration below uses simulated records. The paid implementation verifies device compatibility, access to supplier data, local connectivity and performance on Massy’s actual routes.</p>
+<div class="grid">
+<article class="card"><h3>Customer experience</h3><p>See the latest verified level and when it was read. Confirm a suggested refill and receive an agreed delivery window. The hotel’s kitchen or facilities team can plan around service and see when the order is completed.</p></article>
+<article class="card"><h3>Massy dispatch</h3><p>See a prioritized queue with recent readings and estimated consumption. Check the proposed stop against route capacity, combine it with planned deliveries, and confirm or override the suggestion with a recorded reason.</p></article>
+<article class="card"><h3>Massy Finance</h3><p>Match the order to the delivery record and reconcile service billing. Track adoption, emergency runs and marginal route costs. Count an avoided trip only where dispatch records and the agreed baseline support it.</p></article>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Try a simulated hotel refill</h3>
+<p><strong>Hotel A, north corridor.</strong> At 8:00 a.m. the tank reports 18%, below an illustrative 25% replenishment threshold. A north-corridor truck already has a delivery window tomorrow.</p>
+<div class="actions"><button type="button" id="demoNext">Confirm customer refill request</button><button type="button" class="secondary" id="demoReset">Reset demo</button></div>
+<p id="demoUpdate" role="status" style="margin-top:12px">Alert raised. The customer can verify the reading and confirm a refill request.</p>
+<p class="small">The four steps simulate customer confirmation, dispatch approval, proof of delivery and Finance reconciliation. An expired or missing reading goes to a manual verification queue before scheduling. A level alert supports replenishment. The operator’s separate safety and emergency procedures govern any suspected leak or incident.</p>
+</div>
+<h3 style="margin-top:23px">Integration and production controls</h3>
+<div class="table"><table><thead><tr><th scope="col">Layer</th><th scope="col">Proposed implementation</th><th scope="col">Evidence required</th></tr></thead><tbody>
+<tr><td>Equipment and connectivity</td><td>Survey fixed tanks or compatible cylinder banks, record the tank and device IDs, confirm supplier coverage and use Massy-approved equipment and qualified installers. Confirm data access, installation requirements and ongoing vendor fees in writing.</td><td>Approved equipment register and end-to-end test on two representative assets before wider installation.</td></tr>
+<tr><td>Data intake and quality</td><td>Read-only supplier API or webhook where supported. Start with authorized dashboard exports or CSV if direct integration is unavailable. Normalize timestamps, asset IDs, units and reading status. Reject duplicates, quarantine invalid records and flag stale feeds.</td><td>Reconcile sample readings with authorized checks and test duplicate, missing and stale data.</td></tr>
+<tr><td>Decisions and execution</td><td>Apply configurable refill thresholds and use consumption history where sufficient. Keep the customer confirmation, Massy dispatch approval and delivery evidence linked to one request. Start with exports to existing systems and scope direct integration after review.</td><td>Demonstrate the full order cycle, human override, fallback and delivery reconciliation.</td></tr>
+<tr><td>Hosting and handover</td><td>Proposed controls include role-based access, encrypted transport and storage, audit history, backups and Massy data exports. Agree retention, support hours, escalation and recovery targets before production.</td><td>Approve access tests, restoration test, support playbook and operations handover before go-live.</td></tr>
+</tbody></table></div>
 </div></section>
 
 <section id="pilot"><div class="wrap">
@@ -116,6 +141,7 @@ section{padding:49px 0;border-bottom:1px solid var(--line)}.card{background:whit
 <p class="small">The Caribbean preset illustrates 1,000 eligible and 650 paying assets across participating routes. It is a scale test in EC dollars. Confirm local service prices, currency, taxes, equipment and dispatch costs territory by territory. At Saint Lucia base inputs, every EC$1 change in monthly customer price changes annual profit by EC$1,680 if the number of paying assets stays constant.</p>
 </div></section>
 
+<div class="wrap callout"><strong>Equipment cost sensitivity.</strong> The base model uses EC$250 per paying asset as a blended incremental cost and assumes reuse of compatible equipment where available. The earlier concept budgeted US$280 (about EC$756) per installed device as a planning allowance. With EC$756 across all 140 paying assets and other base inputs unchanged, modeled total payback rises from 26.8 to about 48.4 months. Obtain hardware, API, connectivity and installation quotations before ordering a rollout.</div>
 <section id="decision" class="decision"><div class="wrap">
 <p class="eyebrow">Purchase decision for Massy Saint Lucia</p><h2>Purchase the Saint Lucia implementation and define the path to production.</h2>
 <p>OECS Trading requests a commercial meeting with Massy Saint Lucia management, Finance, Gas Products and the local LPG operator to agree scope and issue a purchase order for the 90-day implementation. We will demonstrate the prototype, confirm compatibility with your customer assets and delivery workflow, and provide a fixed-price statement of work once the site list, access and installation requirements are agreed.</p>
@@ -210,6 +236,23 @@ for (const [key,name] of [['down','Saint Lucia downside'],['base','Saint Lucia b
   });
 }
 applyPreset('base');
+const demoStages = [
+  ['Confirm customer refill request','Alert raised. The customer can verify the reading and confirm a refill request.'],
+  ['Approve stop on Massy route','Request confirmed by Hotel A. Massy can add the stop to tomorrow’s north-corridor route after checking capacity.'],
+  ['Record delivery and tank reading','Dispatcher approved the stop. Hotel A receives the delivery window. The driver records the delivery reference and quantity after service.'],
+  ['Reconcile in Finance','Delivery reference D-014 was matched to the request. The next valid reading shows 76%. Finance can review the service charge and the dispatcher’s avoided-trip evidence.'],
+  ['Demo complete','Finance verified the service charge. The stop stayed on an existing route. An avoided-trip credit remains subject to comparison with the accepted baseline.']
+];
+let demoStage = 0;
+function renderDemo() {
+  const [label,message] = demoStages[demoStage];
+  find('demoNext').textContent = label;
+  find('demoNext').disabled = demoStage === demoStages.length - 1;
+  find('demoUpdate').textContent = message;
+}
+find('demoNext').addEventListener('click',() => { demoStage += 1; renderDemo(); });
+find('demoReset').addEventListener('click',() => { demoStage = 0; renderDemo(); });
+
 </script>
 </body>
 </html>
